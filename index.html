@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arquitectura Moderna - Estudio de Diseño</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1 data-i18n="logo">Arquitectura Moderna</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio" class="nav-link active" data-i18n="nav.inicio">Inicio</a></li>
+                <li><a href="#proyectos" class="nav-link" data-i18n="nav.proyectos">Proyectos</a></li>
+                <li><a href="#servicios" class="nav-link" data-i18n="nav.servicios">Servicios</a></li>
+                <li><a href="#sobre-nosotros" class="nav-link" data-i18n="nav.sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="#soporte" class="nav-link" data-i18n="nav.soporte">Soporte</a></li>
+                <li><a href="#contactos" class="nav-link" data-i18n="nav.contactos">Contactos</a></li>
+            </ul>
+            <div class="language-selector">
+                <select id="languageSelect" class="lang-select">
+                    <option value="es">ES</option>
+                    <option value="en">EN</option>
+                </select>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="section active">
+        <div class="hero">
+            <div class="hero-content">
+                <h2 data-i18n="hero.title">Diseñando el Futuro</h2>
+                <p data-i18n="hero.subtitle">Transformamos visiones en espacios arquitectónicos excepcionales</p>
+                <a href="#proyectos" class="btn-primary" data-i18n="hero.button">Ver Proyectos</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Proyectos -->
+    <section id="proyectos" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="proyectos.title">Nuestros Proyectos</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&h=600&fit=crop" alt="Residencia Moderna" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-badge" data-i18n="proyectos.project1.number">Proyecto 1</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="proyectos.project1.title">Residencia Moderna</h3>
+                        <p data-i18n="proyectos.project1.description">Diseño contemporáneo con integración de espacios abiertos y sostenibilidad. Esta residencia de lujo combina líneas minimalistas con materiales naturales, creando un ambiente sereno y elegante que se integra perfectamente con el paisaje circundante.</p>
+                        <div class="project-tags">
+                            <span class="tag">Residencial</span>
+                            <span class="tag">Moderno</span>
+                            <span class="tag">Sostenible</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&h=600&fit=crop" alt="Complejo Comercial" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-badge" data-i18n="proyectos.project2.number">Proyecto 2</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="proyectos.project2.title">Complejo Comercial</h3>
+                        <p data-i18n="proyectos.project2.description">Arquitectura comercial innovadora con enfoque en experiencia del usuario. Este complejo de 15,000 m² incluye espacios comerciales, oficinas y áreas de entretenimiento, diseñado para maximizar el flujo de personas y crear una experiencia de compra única.</p>
+                        <div class="project-tags">
+                            <span class="tag">Comercial</span>
+                            <span class="tag">Innovador</span>
+                            <span class="tag">15,000 m²</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop" alt="Edificio Corporativo" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-badge" data-i18n="proyectos.project3.number">Proyecto 3</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="proyectos.project3.title">Edificio Corporativo</h3>
+                        <p data-i18n="proyectos.project3.description">Oficinas modernas con diseño eficiente y espacios colaborativos. Este rascacielos de 30 pisos incorpora tecnología inteligente, sistemas de eficiencia energética y espacios flexibles que se adaptan a las necesidades cambiantes de las empresas modernas.</p>
+                        <div class="project-tags">
+                            <span class="tag">Corporativo</span>
+                            <span class="tag">30 Pisos</span>
+                            <span class="tag">Inteligente</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?w=800&h=600&fit=crop" alt="Centro Cultural" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-badge" data-i18n="proyectos.project4.number">Proyecto 4</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3 data-i18n="proyectos.project4.title">Centro Cultural</h3>
+                        <p data-i18n="proyectos.project4.description">Espacio cultural que combina tradición y modernidad arquitectónica. Este centro incluye galerías de arte, auditorio, biblioteca y espacios de encuentro comunitario, diseñado como un faro cultural que celebra la identidad local mientras abraza la innovación.</p>
+                        <div class="project-tags">
+                            <span class="tag">Cultural</span>
+                            <span class="tag">Comunitario</span>
+                            <span class="tag">Arte</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&h=600&fit=crop" alt="Torre Residencial" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-badge">Proyecto 5</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Torre Residencial Premium</h3>
+                        <p>Desarrollo residencial de alta gama con 200 unidades, amenidades de clase mundial y vistas panorámicas. Cada apartamento cuenta con terrazas privadas, acabados de lujo y sistemas domóticos avanzados para una experiencia de vida excepcional.</p>
+                        <div class="project-tags">
+                            <span class="tag">Residencial</span>
+                            <span class="tag">Premium</span>
+                            <span class="tag">200 Unidades</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=800&h=600&fit=crop" alt="Hotel Boutique" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-badge">Proyecto 6</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <h3>Hotel Boutique Sostenible</h3>
+                        <p>Hotel de 50 habitaciones diseñado con principios de arquitectura bioclimática, utilizando materiales locales y sistemas de energía renovable. El diseño integra espacios interiores y exteriores, creando una experiencia de hospedaje única que respeta el entorno natural.</p>
+                        <div class="project-tags">
+                            <span class="tag">Hotel</span>
+                            <span class="tag">Sostenible</span>
+                            <span class="tag">Boutique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Servicios -->
+    <section id="servicios" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="servicios.title">Nuestros Servicios</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3 data-i18n="servicios.service1.title">Diseño Arquitectónico</h3>
+                    <p data-i18n="servicios.service1.description">Creación de diseños innovadores y funcionales que se adaptan a tus necesidades.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📐</div>
+                    <h3 data-i18n="servicios.service2.title">Planificación Urbana</h3>
+                    <p data-i18n="servicios.service2.description">Desarrollo de planes urbanísticos sostenibles y visionarios.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3 data-i18n="servicios.service3.title">Diseño de Interiores</h3>
+                    <p data-i18n="servicios.service3.description">Transformación de espacios interiores con estética y funcionalidad.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3 data-i18n="servicios.service4.title">Consultoría</h3>
+                    <p data-i18n="servicios.service4.description">Asesoramiento especializado en proyectos arquitectónicos complejos.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌱</div>
+                    <h3 data-i18n="servicios.service5.title">Arquitectura Sostenible</h3>
+                    <p data-i18n="servicios.service5.description">Diseños ecológicos que respetan el medio ambiente.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📋</div>
+                    <h3 data-i18n="servicios.service6.title">Gestión de Proyectos</h3>
+                    <p data-i18n="servicios.service6.description">Supervisión completa desde el concepto hasta la construcción.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Sobre Nosotros -->
+    <section id="sobre-nosotros" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="sobre-nosotros.title">Sobre Nosotros</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3 data-i18n="sobre-nosotros.historia.title">Nuestra Historia</h3>
+                    <p data-i18n="sobre-nosotros.historia.p1">Somos un estudio de arquitectura con más de 15 años de experiencia en el diseño y construcción de proyectos innovadores. Nuestro equipo está compuesto por arquitectos, diseñadores y especialistas comprometidos con la excelencia.</p>
+                    <p data-i18n="sobre-nosotros.historia.p2">Nos especializamos en crear espacios que no solo son funcionales, sino que también inspiran y mejoran la calidad de vida de quienes los habitan. Cada proyecto es una oportunidad para combinar creatividad, sostenibilidad y funcionalidad.</p>
+                    <h3 data-i18n="sobre-nosotros.mision.title">Nuestra Misión</h3>
+                    <p data-i18n="sobre-nosotros.mision.p">Transformar visiones en realidad arquitectónica, creando espacios que perduran en el tiempo y que tienen un impacto positivo en las comunidades.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <h4>200+</h4>
+                        <p data-i18n="sobre-nosotros.stats.proyectos">Proyectos Completados</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>15+</h4>
+                        <p data-i18n="sobre-nosotros.stats.experiencia">Años de Experiencia</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>50+</h4>
+                        <p data-i18n="sobre-nosotros.stats.profesionales">Profesionales</p>
+                    </div>
+                    <div class="stat-item">
+                        <h4>30+</h4>
+                        <p data-i18n="sobre-nosotros.stats.premios">Premios Obtenidos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Soporte -->
+    <section id="soporte" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="soporte.title">Soporte</h2>
+            <div class="support-content">
+                <div class="support-card">
+                    <h3 data-i18n="soporte.faq.title">Preguntas Frecuentes</h3>
+                    <div class="faq-item">
+                        <h4 data-i18n="soporte.faq.q1">¿Cuánto tiempo toma completar un proyecto?</h4>
+                        <p data-i18n="soporte.faq.a1">El tiempo varía según la complejidad del proyecto. Proyectos residenciales pueden tomar de 6 a 12 meses, mientras que proyectos comerciales pueden extenderse de 12 a 24 meses.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4 data-i18n="soporte.faq.q2">¿Ofrecen servicios de construcción?</h4>
+                        <p data-i18n="soporte.faq.a2">Nos enfocamos en el diseño arquitectónico y la supervisión. Trabajamos con constructores certificados para garantizar la calidad de la ejecución.</p>
+                    </div>
+                    <div class="faq-item">
+                        <h4 data-i18n="soporte.faq.q3">¿Cómo inicio un proyecto?</h4>
+                        <p data-i18n="soporte.faq.a3">Puedes contactarnos a través de nuestra sección de contactos. Programaremos una consulta inicial para discutir tus necesidades y visiones.</p>
+                    </div>
+                </div>
+                <div class="support-card">
+                    <h3 data-i18n="soporte.recursos.title">Recursos</h3>
+                    <ul class="resources-list">
+                        <li data-i18n="soporte.recursos.item1">📄 Guía de Proceso de Diseño</li>
+                        <li data-i18n="soporte.recursos.item2">📄 Catálogo de Materiales</li>
+                        <li data-i18n="soporte.recursos.item3">📄 Casos de Estudio</li>
+                        <li data-i18n="soporte.recursos.item4">📄 Guía de Permisos</li>
+                    </ul>
+                    <h3 data-i18n="soporte.horarios.title">Horarios de Atención</h3>
+                    <p data-i18n="soporte.horarios.lunes">Lunes a Viernes: 9:00 AM - 6:00 PM</p>
+                    <p data-i18n="soporte.horarios.sabado">Sábados: 10:00 AM - 2:00 PM</p>
+                    <p data-i18n="soporte.horarios.domingo">Domingos: Cerrado</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Contactos -->
+    <section id="contactos" class="section">
+        <div class="container">
+            <h2 class="section-title" data-i18n="contactos.title">Contactos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3 data-i18n="contactos.info.title">Información de Contacto</h3>
+                    <div class="info-item">
+                        <strong data-i18n="contactos.info.direccion.label">📍 Dirección:</strong>
+                        <p>Av. Principal 123, Ciudad</p>
+                    </div>
+                    <div class="info-item">
+                        <strong data-i18n="contactos.info.email.label">📧 Email:</strong>
+                        <p>contacto@arquitecturamoderna.com</p>
+                    </div>
+                    <div class="info-item">
+                        <strong data-i18n="contactos.info.telefono.label">📞 Teléfono:</strong>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                    <div class="info-item">
+                        <strong data-i18n="contactos.info.horario.label">🕒 Horario:</strong>
+                        <p data-i18n="contactos.info.horario.value">Lun - Vie: 9:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <h3 data-i18n="contactos.form.title">Envíanos un Mensaje</h3>
+                    <form id="contactForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="nombre" data-i18n="contactos.form.nombre">Nombre *</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="correo" data-i18n="contactos.form.correo">Correo Electrónico *</label>
+                            <input type="email" id="correo" name="correo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono" data-i18n="contactos.form.telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" name="telefono" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ciudad" data-i18n="contactos.form.ciudad">Ciudad *</label>
+                            <input type="text" id="ciudad" name="ciudad" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje" data-i18n="contactos.form.mensaje">Mensaje (Opcional)</label>
+                            <textarea id="mensaje" name="mensaje" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" data-i18n="contactos.form.submit">Enviar Mensaje</button>
+                    </form>
+                    <div id="formMessage" class="form-message"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 <span data-i18n="footer.company">Arquitectura Moderna</span>. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

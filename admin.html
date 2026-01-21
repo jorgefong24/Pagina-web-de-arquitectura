@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Contactos</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-container {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .login-box h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .login-form input {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .login-btn {
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            text-align: center;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .admin-dashboard {
+            display: none;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .admin-dashboard.active {
+            display: block;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .admin-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-export {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-export:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            padding: 0.75rem 1.5rem;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-logout:hover {
+            transform: translateY(-2px);
+        }
+
+        .contacts-table-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow-x: auto;
+        }
+
+        .contacts-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .contacts-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .contacts-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .contacts-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .no-contacts {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="admin-container" id="loginScreen">
+        <div class="login-box">
+            <h2>Panel de Administración</h2>
+            <form class="login-form" id="loginForm">
+                <input type="password" id="password" placeholder="Contraseña de Administrador" required>
+                <button type="submit" class="login-btn">Ingresar</button>
+            </form>
+            <div class="error-message" id="errorMessage">Contraseña incorrecta</div>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div class="admin-dashboard" id="adminDashboard">
+        <div class="admin-header">
+            <h1>📊 Gestión de Contactos</h1>
+            <div class="admin-actions">
+                <button class="btn-export" onclick="exportToExcel()">📥 Exportar a Excel</button>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3 id="totalContacts">0</h3>
+                <p>Total de Contactos</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="todayContacts">0</h3>
+                <p>Contactos de Hoy</p>
+            </div>
+            <div class="stat-card">
+                <h3 id="thisMonthContacts">0</h3>
+                <p>Contactos del Mes</p>
+            </div>
+        </div>
+
+        <div class="contacts-table-container">
+            <table class="contacts-table" id="contactsTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Nombre</th>
+                        <th>Correo</th>
+                        <th>Teléfono</th>
+                        <th>Ciudad</th>
+                        <th>Mensaje</th>
+                    </tr>
+                </thead>
+                <tbody id="contactsTableBody">
+                    <!-- Los contactos se cargarán aquí -->
+                </tbody>
+            </table>
+            <div class="no-contacts" id="noContacts" style="display: none;">
+                <p>No hay contactos registrados aún.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Contraseña de administrador (en producción, esto debería estar en un servidor)
+        const ADMIN_PASSWORD = 'admin123';
+
+        // Verificar si el usuario ya está autenticado
+        if (localStorage.getItem('adminAuthenticated') === 'true') {
+            showDashboard();
+        }
+
+        // Manejar login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const password = document.getElementById('password').value;
+            
+            if (password === ADMIN_PASSWORD) {
+                localStorage.setItem('adminAuthenticated', 'true');
+                showDashboard();
+            } else {
+                document.getElementById('errorMessage').classList.add('show');
+                setTimeout(() => {
+                    document.getElementById('errorMessage').classList.remove('show');
+                }, 3000);
+            }
+        });
+
+        function showDashboard() {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('adminDashboard').classList.add('active');
+            loadContacts();
+        }
+
+        function logout() {
+            localStorage.removeItem('adminAuthenticated');
+            document.getElementById('loginScreen').style.display = 'flex';
+            document.getElementById('adminDashboard').classList.remove('active');
+            document.getElementById('password').value = '';
+        }
+
+        function loadContacts() {
+            const contactos = JSON.parse(localStorage.getItem('contactos') || '[]');
+            const tableBody = document.getElementById('contactsTableBody');
+            const noContacts = document.getElementById('noContacts');
+            
+            // Actualizar estadísticas
+            const today = new Date().toDateString();
+            const thisMonth = new Date().getMonth();
+            const thisYear = new Date().getFullYear();
+            
+            const todayContacts = contactos.filter(c => {
+                const contactDate = new Date(c.fecha);
+                return contactDate.toDateString() === today;
+            }).length;
+            
+            const monthContacts = contactos.filter(c => {
+                const contactDate = new Date(c.fecha);
+                return contactDate.getMonth() === thisMonth && contactDate.getFullYear() === thisYear;
+            }).length;
+            
+            document.getElementById('totalContacts').textContent = contactos.length;
+            document.getElementById('todayContacts').textContent = todayContacts;
+            document.getElementById('thisMonthContacts').textContent = monthContacts;
+            
+            if (contactos.length === 0) {
+                tableBody.innerHTML = '';
+                noContacts.style.display = 'block';
+                return;
+            }
+            
+            noContacts.style.display = 'none';
+            
+            // Ordenar contactos por fecha (más recientes primero)
+            contactos.sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+            
+            tableBody.innerHTML = contactos.map(contacto => `
+                <tr>
+                    <td>${contacto.id}</td>
+                    <td>${contacto.fechaFormateada}</td>
+                    <td>${contacto.nombre}</td>
+                    <td>${contacto.correo}</td>
+                    <td>${contacto.telefono}</td>
+                    <td>${contacto.ciudad}</td>
+                    <td>${contacto.mensaje || '-'}</td>
+                </tr>
+            `).join('');
+        }
+
+        function exportToExcel() {
+            const contactos = JSON.parse(localStorage.getItem('contactos') || '[]');
+            
+            if (contactos.length === 0) {
+                alert('No hay contactos para exportar');
+                return;
+            }
+            
+            // Crear CSV
+            let csv = 'ID,Fecha,Nombre,Correo,Teléfono,Ciudad,Mensaje\n';
+            
+            contactos.forEach(contacto => {
+                const row = [
+                    contacto.id,
+                    contacto.fechaFormateada,
+                    `"${contacto.nombre}"`,
+                    contacto.correo,
+                    contacto.telefono,
+                    `"${contacto.ciudad}"`,
+                    `"${(contacto.mensaje || '').replace(/"/g, '""')}"`
+                ];
+                csv += row.join(',') + '\n';
+            });
+            
+            // Crear blob y descargar
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', `contactos_${new Date().toISOString().split('T')[0]}.csv`);
+            link.style.visibility = 'hidden';
+            
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Recargar contactos cada 5 segundos
+        setInterval(loadContacts, 5000);
+    </script>
+</body>
+</html>
+
